@@ -1,0 +1,20 @@
+export const layout = {
+  canvas: { width: 1620, height: 1005, designWidth: 800, designHeight: 496.2962962962963 },
+  colors: { background: '#18202A', primaryText: '#FFFFFF', secondaryText: '#DFE5EB' },
+  artPanel: { width: 530 },
+  cover: { x: 28, y: 334, width: 98, height: 134, radius: 7 },
+  titleCard: { x: 142, y: 334, width: 245, height: 134 },
+  typography: { wordmark: 51, tagline: 11, role: 11, name: 16, staffCompact: 11, social: 14, support: 10, supportUrl: 11, title: 19, chapter: 14 },
+  mangaText: { titleY: 417, chapterY: 452 },
+  profile: {
+    x: 555, maxWidth: 225, staffSpacing: 35, staffCompactSpacing: 35,
+    socialIconSize: 22, socialTextOffsetY: 5, supportLineHeight: 13,
+    logo: { x: 555, y: 19, width: 30, height: 30 },
+    wordmarkY: 83, taglineY: 101, staffY: 124,
+    mangaDex: { iconX: 566, iconY: 286, textX: 585 },
+    website: { iconX: 566, iconY: 315, textX: 585 },
+    supportY: 340,
+    qr: { x: 575, y: 366, width: 110, height: 110 },
+    supportUrlY: 402,
+  },
+} as const
