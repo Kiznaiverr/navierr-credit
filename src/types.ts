@@ -15,6 +15,7 @@ export interface ArtPosition {
 
 export interface Release {
   title: string
+  author?: string
   chapter: string
   cover: Blob | null
   /** Cover offsets in design pixels and zoom multiplier. */

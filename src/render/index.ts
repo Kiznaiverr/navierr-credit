@@ -240,12 +240,16 @@ export function render(ctx: CanvasRenderingContext2D, profile: Profile, release:
   ctx.textAlign = 'left'
   const titleLines = fitTitle(ctx, release.title, card.width)
   const titleFont = ctx.font
-  const titleLineHeight = 21
-  const titleStartY = layout.mangaText.titleY - (titleLines.length - 1) * titleLineHeight
   const titleSize = Number.parseFloat(titleFont.match(/(\d+(?:\.\d+)?)px/)?.[1] ?? '19')
-  const lines = titleLines.map((line, index) => ({ text: line, y: titleStartY + index * titleLineHeight, font: titleFont, height: titleSize }))
-  ctx.font = `400 ${t.chapter}px Fredoka`
-  lines.push({ text: `Chapter ${release.chapter}`, y: layout.mangaText.chapterY, font: ctx.font, height: t.chapter })
+  const lines = titleLines.map(line => ({ text: line, y: 0, font: titleFont, height: titleSize }))
+  if (release.author?.trim()) lines.push({ text: `Story & art: ${release.author.trim()}`, y: 0, font: '400 12px Fredoka', height: 12 })
+  lines.push({ text: `Chapter ${release.chapter}`, y: 0, font: `400 ${t.chapter}px Fredoka`, height: t.chapter })
+  lines.push({ text: 'Support the official release', y: 0, font: '400 10px Fredoka', height: 10 })
+  let baseline = cover.y + cover.height - 2
+  for (let i = lines.length - 1; i >= 0; i--) {
+    lines[i].y = baseline
+    if (i > 0) baseline -= lines[i].height + 4
+  }
   const styled = lines.map(line => {
     ctx.font = line.font
     return { ...line, color: adaptiveTextColor(ctx, card.x, line.y, Math.min(ctx.measureText(line.text).width, card.width), line.height) }
@@ -265,7 +269,7 @@ export function render(ctx: CanvasRenderingContext2D, profile: Profile, release:
   const center = 666
   const left = center - 98
   const staff = profile.staff.slice(0, 4)
-  const cardHeight = staff.length <= 1 ? 58 : staff.length === 2 ? 100 : 16 + 20 * staff.length
+  const cardHeight = staff.length <= 1 ? 58 : staff.length === 2 ? 114 : 16 + 20 * staff.length
   let y = (450 - (52 + 16 + 18 + cardHeight + 16 + 32 + 8 + 32 + 20 + 92)) / 2
   const box = (x: number, top: number, width: number, height: number, radius: number, color: string) => {
     ctx.fillStyle = color
@@ -292,9 +296,9 @@ export function render(ctx: CanvasRenderingContext2D, profile: Profile, release:
   box(left, y, 196, cardHeight, 12, theme.background)
   staff.forEach((entry, index) => {
     if (staff.length <= 2) {
-      const top = y + index * 42
-      text(entry.role.toLocaleUpperCase(), center, top + 21, 10, theme.finder, 600, 'center', 180, 'Fredoka', 0.8)
-      text(entry.name, center, top + 45, 19, theme.data, 600)
+      const top = y + index * 56
+      text(entry.role.toLocaleUpperCase(), center, top + 18, 10, theme.finder, 600, 'center', 180, 'Fredoka', 0.8)
+      text(entry.name, center, top + 38, 19, theme.data, 600)
     } else text(`${entry.role}: ${entry.name}`, center, y + 22 + index * 20, 12, theme.data, 500)
   })
   y += cardHeight + 16

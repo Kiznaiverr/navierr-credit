@@ -8,7 +8,7 @@ Run `npm install`, then `npm run dev`, and open the displayed address. To check 
 
 ## Usage
 
-Use the Manga, Cover, Artwork, Staff, and Presets tabs to edit the page. Enter the title and chapter, upload a cover and background, then drag the images in the preview and adjust their zoom. The Cover tab also provides position and zoom controls; use Reset cover to restore the centered crop. Add up to four staff members and use Previous and Next to select an entry. Save a preset to restore its title, images, positions, zoom, and staff; the chapter remains editable when loading a preset. Select and confirm deletion of presets you no longer need. Download the result as a 1620 × 1005 PNG or WebP.
+Use the Manga, Cover, Artwork, Staff, and Presets tabs to edit the page. Enter the title, optional author, and chapter, upload a cover and background, then drag the images in the preview and adjust their zoom. The Cover tab also provides position and zoom controls; use Reset cover to restore the centered crop. Add up to four staff members and use Previous and Next to select an entry. Save a preset to restore its title, author, images, positions, zoom, and staff; the chapter remains editable when loading a preset. Select and confirm deletion of presets you no longer need. Download the result as a 1620 × 1005 PNG or WebP.
 
 Check the QR code in the exported image with a phone before sharing it.
 

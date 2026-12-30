@@ -54,6 +54,7 @@ async function start() {
             </div>
             <section class="tab-panel" id="panel-manga" role="tabpanel" aria-labelledby="tab-manga">
             <label>Manga title<input name="title" type="text" value="Demon X Angel Can't Get Along!"></label>
+            <label>Author (optional)<input name="author" type="text"></label>
             <label>Chapter<input name="chapter" type="text" value="01"></label>
             <label class="upload-control">Cover<input class="upload-input" name="cover" type="file" accept="image/*" aria-describedby="cover-name"><span class="upload-button" aria-hidden="true">Choose file</span><span class="upload-name" id="cover-name">No file selected</span></label>
             </section>
@@ -109,6 +110,7 @@ async function start() {
       })
     })
     const title = form.elements.namedItem('title') as HTMLInputElement
+    const author = form.elements.namedItem('author') as HTMLInputElement
     const chapter = form.elements.namedItem('chapter') as HTMLInputElement
     const coverInput = form.elements.namedItem('cover') as HTMLInputElement
     const artInput = form.elements.namedItem('art') as HTMLInputElement
@@ -276,14 +278,14 @@ async function start() {
         coverVersion++; artVersion++
         selectedId = id
         const currentChapter = release.chapter
-        Object.assign(release, preset.release, { chapter: currentChapter, paletteColor: preset.release.paletteColor })
+        Object.assign(release, preset.release, { author: preset.release.author ?? '', chapter: currentChapter, paletteColor: preset.release.paletteColor })
         profile.staff = preset.profile.staff
         assets.cover = cover ?? defaultCover; assets.art = art ?? defaultArt
         updatePalette(release.paletteColor)
         release.artPosition = clampArtPosition(assets.art, release.artPosition)
         release.coverPosition = clampCoverPosition(assets.cover, release.coverPosition)
         updateCoverControls()
-        title.value = release.title; coverInput.value = ''; artInput.value = ''
+        title.value = release.title; author.value = release.author ?? ''; coverInput.value = ''; artInput.value = ''
         updateUploadName(coverInput, coverName); updateUploadName(artInput, artName)
         zoom.value = String(release.artPosition.zoom); output.value = `${Math.round(release.artPosition.zoom * 100)}%`; zoom.disabled = false
         deleteButton.disabled = false
@@ -313,6 +315,7 @@ async function start() {
       finally { button.disabled = false }
     }))
     title.addEventListener('input', () => { release.title = title.value; draw() })
+    author.addEventListener('input', () => { release.author = author.value; draw() })
     chapter.addEventListener('input', () => { release.chapter = chapter.value; draw() })
     coverZoom.addEventListener('input', () => {
       release.coverPosition.zoom = Number(coverZoom.value)
