@@ -244,7 +244,7 @@ export function render(ctx: CanvasRenderingContext2D, profile: Profile, release:
   const lines = titleLines.map(line => ({ text: line, y: 0, font: titleFont, height: titleSize }))
   if (release.author?.trim()) lines.push({ text: `Story & art: ${release.author.trim()}`, y: 0, font: '400 12px Fredoka', height: 12 })
   lines.push({ text: `Chapter ${release.chapter}`, y: 0, font: `400 ${t.chapter}px Fredoka`, height: t.chapter })
-  lines.push({ text: 'Support the official release', y: 0, font: '400 10px Fredoka', height: 10 })
+  lines.push({ text: 'Baca official-nya kalau sudah rilis!', y: 0, font: '400 10px Fredoka', height: 10 })
   let baseline = cover.y + cover.height - 2
   for (let i = lines.length - 1; i >= 0; i--) {
     lines[i].y = baseline
@@ -318,7 +318,7 @@ export function render(ctx: CanvasRenderingContext2D, profile: Profile, release:
   y += 12
   box(left, y, 196, 92, 14, theme.background)
   ctx.drawImage(renderQris(themeColor), left + 8, y + 8, 76, 76)
-  text('Support us', left + 90, y + 38, 14, theme.data, 600, 'left', 100)
+  text('Dukung kami', left + 90, y + 38, 14, theme.data, 600, 'left', 100)
   text('support.navierr.dev', left + 90, y + 58, 11, theme.finder, 400, 'left', 100)
   ctx.font = '400 11px Fredoka'
   const footer = 'typeset with Lumina'
